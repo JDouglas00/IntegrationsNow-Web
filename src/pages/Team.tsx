@@ -6,8 +6,8 @@ const teamMembers = [
   {
     name: "Lindsay Leeds",
     role: "CEO & Founder",
-    image: "/images/lindsay_cartoon_cropped.png",
-    bio: "Lindsay founded IntegrationsNow to help businesses leverage the power of AI and automation technologies to transform their operations and drive growth.",
+    image: "/headshot_cartoon.png",
+    bio: "Lindsay founded IntegrationsNow to help businesses leverage the power of AI and automation technologies.",
   },
 ];
 
