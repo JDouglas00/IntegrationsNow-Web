@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: parseInt(process.env.PORT || "4002"),
+    allowedHosts: ["integrationsnow.com"],
   },
   plugins: [
     react(),
