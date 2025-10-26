@@ -1,121 +1,239 @@
-import { useState } from "react";
-import { Mail, Phone, MapPin } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    company: "",
     message: "",
   });
+  const { toast } = useToast();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: hook this up to your backend/email later
-    alert("Thanks! We’ll be in touch.");
-    setFormData({ name: "", email: "", message: "" });
+    toast({
+      title: "Message Sent!",
+      description: "We'll get back to you within 24 hours.",
+    });
+    setFormData({
+      name: "",
+      email: "",
+      company: "",
+      message: "",
+    });
   };
 
   return (
-    <section className="container mx-auto px-4 py-16">
-      <h1 className="text-4xl font-bold mb-8 text-center">Contact Us</h1>
+    <div className="min-h-screen bg-gradient-to-b from-background to-background/80">
+      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
+        <Navbar />
 
-      <div className="grid gap-8 md:grid-cols-2">
-        {/* Contact Form */}
-        <div className="rounded-xl border p-6 bg-white">
-          <h2 className="text-2xl font-semibold mb-4">Send a Message</h2>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <Label htmlFor="name">Name *</Label>
-              <Input id="name" name="name" value={formData.name} onChange={handleChange} required />
-            </div>
+        <div className="py-16 sm:py-24">
+          <div className="text-center mb-16">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl mb-6">
+              Contact Us
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-xl text-muted-foreground">
+              Ready to transform your business with AI? Let's discuss your
+              specific needs.
+            </p>
+          </div>
 
-            <div>
-              <Label htmlFor="email">Email *</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Contact Form */}
+            <Card className="p-8 border border-border/40 bg-card/50 backdrop-blur">
+              <h2 className="text-2xl font-bold mb-6">Send us a message</h2>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <Label htmlFor="name">Name *</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className="mt-1"
+                  />
+                </div>
 
-            <div>
-              <Label htmlFor="message">Message *</Label>
-              <Textarea
-                id="message"
-                name="message"
-                rows={5}
-                value={formData.message}
-                onChange={handleChange}
-                required
-              />
-            </div>
+                <div>
+                  <Label htmlFor="email">Email *</Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className="mt-1"
+                  />
+                </div>
 
-            <Button type="submit" className="w-full">Send</Button>
-          </form>
-        </div>
+                <div>
+                  <Label htmlFor="company">Company</Label>
+                  <Input
+                    id="company"
+                    name="company"
+                    type="text"
+                    value={formData.company}
+                    onChange={handleInputChange}
+                    className="mt-1"
+                  />
+                </div>
 
-        {/* Contact Information */}
-        <div className="rounded-xl border p-6 bg-white">
-          <h2 className="text-2xl font-semibold mb-4">Contact Information</h2>
+                <div>
+                  <Label htmlFor="message">Message *</Label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    rows={4}
+                    className="mt-1"
+                    placeholder="Tell us about your project or how we can help..."
+                  />
+                </div>
 
-          <div className="space-y-6">
-            {/* Lindsay first */}
-            <div>
-              <h3 className="text-lg font-medium">Lindsay Leeds</h3>
-              <div className="mt-2 flex items-center gap-3">
-                <Mail className="h-5 w-5 text-primary" />
-                <a className="text-blue-600 hover:underline" href="mailto:lindsayleeds@gmail.com">
-                  lindsayleeds@gmail.com
-                </a>
-              </div>
-              <div className="mt-1 flex items-center gap-3">
-                <Phone className="h-5 w-5 text-primary" />
-                <a className="text-blue-600 hover:underline" href="tel:+14236659277">
-                  (423) 665-9277
-                </a>
-              </div>
-            </div>
+                <Button type="submit" className="w-full" size="lg">
+                  Send Message
+                </Button>
+              </form>
+            </Card>
 
-            {/* Jonathan */}
-            <div>
-              <h3 className="text-lg font-medium">Jonathan Douglas</h3>
-              <div className="mt-2 flex items-center gap-3">
-                <Mail className="h-5 w-5 text-primary" />
-                <a className="text-blue-600 hover:underline" href="mailto:jpdouglas915@gmail.com">
-                  jpdouglas915@gmail.com
-                </a>
-              </div>
-              <div className="mt-1 flex items-center gap-3">
-                <Phone className="h-5 w-5 text-primary" />
-                <a className="text-blue-600 hover:underline" href="tel:+14237156300">
-                  (423) 715-6300
-                </a>
-              </div>
-            </div>
+            {/* Contact Information */}
+            <div className="space-y-8">
+              {/* Lindsay (first) */}
+              <Card className="p-6 border border-border/40 bg-card/50 backdrop-blur">
+                <h3 className="text-xl font-bold mb-4">Lindsay Leeds</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-4">
+                    <Mail className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a
+                      href="mailto:lindsayleeds@gmail.com"
+                      className="text-blue-600 hover:underline break-all"
+                    >
+                      lindsayleeds@gmail.com
+                    </a>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <Phone className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a
+                      href="tel:+14236659277"
+                      className="text-blue-600 hover:underline"
+                    >
+                      (423) 665-9277
+                    </a>
+                  </div>
+                </div>
+              </Card>
 
-            {/* Optional location block (leave as-is or edit/remove) */}
-            <div className="pt-2">
-              <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>Chattanooga, TN</span>
+              {/* Jonathan */}
+              <Card className="p-6 border border-border/40 bg-card/50 backdrop-blur">
+                <h3 className="text-xl font-bold mb-4">Jonathan Douglas</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-4">
+                    <Mail className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a
+                      href="mailto:jpdouglas915@gmail.com"
+                      className="text-blue-600 hover:underline break-all"
+                    >
+                      jpdouglas915@gmail.com
+                    </a>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <Phone className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a
+                      href="tel:+14237156300"
+                      className="text-blue-600 hover:underline"
+                    >
+                      (423) 715-6300
+                    </a>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Location */}
+              <Card className="p-6 border border-border/40 bg-card/50 backdrop-blur">
+                <div className="flex items-center space-x-4">
+                  <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
+                  <div>
+                    <h3 className="text-lg font-medium">Location</h3>
+                    <p className="text-muted-foreground">
+                      Remote-first company
+                      <br />
+                      Serving customers in the US and Canada
+                      <br />
+                      Headquartered in Chattanooga, TN
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Response Time */}
+              <div className="bg-muted/50 rounded-lg p-6">
+                <h3 className="text-lg font-bold mb-3">Response Time</h3>
+                <p className="text-muted-foreground">
+                  We typically respond to all inquiries within 24 hours during
+                  business days. For urgent matters, please mention "URGENT" in
+                  your message subject.
+                </p>
               </div>
             </div>
           </div>
         </div>
+
+        <footer className="py-12 border-t">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="mb-4 md:mb-0">
+              <p className="font-medium text-lg">IntegrationsNow</p>
+              <p className="text-muted-foreground">
+                © 2025 IntegrationsNow. All rights reserved.
+              </p>
+            </div>
+            <div className="flex space-x-6">
+              <a
+                href="#"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                Terms
+              </a>
+              <a
+                href="#"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                Privacy
+              </a>
+              <a
+                href="#"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                Contact
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
-    </section>
+    </div>
   );
 };
 
